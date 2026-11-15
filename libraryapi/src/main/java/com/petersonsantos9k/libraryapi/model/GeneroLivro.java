@@ -7,5 +7,4 @@ public enum GeneroLivro {
     ROMANCE,
     BIOGRAFIA,
     CIENCIA
-
 }
