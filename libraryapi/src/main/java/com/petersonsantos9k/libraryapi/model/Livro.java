@@ -34,8 +34,9 @@ public class Livro {
     @Column(name="preco", precision = 18, scale = 2)
     private BigDecimal preco;
 
+    // alterar o cascade caso seja necessário, pois pode gerar problemas de integridade referencial
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "id_autor", nullable = false, updatable = false)
+    @JoinColumn(name = "id_autor", nullable = false)
     private Autor autor;
 
 }

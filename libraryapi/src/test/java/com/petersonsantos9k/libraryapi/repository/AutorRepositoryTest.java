@@ -21,7 +21,7 @@ class AutorRepositoryTest {
     AutorRepository repository;
 
     @Test
-    public void saveTest() {
+    void saveTest() {
         Autor autor = new Autor();
         autor.setNome("Joao");
         autor.setNacionalidade("Brasileira");
@@ -32,7 +32,7 @@ class AutorRepositoryTest {
     }
 
     @Test
-    public void updateTest(){
+    void updateTest(){
 
         var uuid = UUID.fromString("df9ff66e-523b-4ea5-8cb3-f77b187e1b79");
 
@@ -47,25 +47,26 @@ class AutorRepositoryTest {
     }
 
     @Test
-    public void listTest(){
+    void listTest(){
         List<Autor> list = new ArrayList<>();
         list.forEach(System.out::println);
     }
 
     @Test
-    public void countTest(){
+    void countTest(){
         IO.println("Contagem de autores: " + repository.count());
     }
 
     @Test
-    public void deleteByIdTest(){
+    void deleteByIdTest(){
         var id = UUID.fromString("df9ff66e-523b-4ea5-8cb3-f77b187e1b79");
         repository.deleteById(id);
     }
 
     @Test
-    public void deleteTest(){
+    void deleteTest(){
         var id = UUID.fromString("ff9f9f34-2f44-4b05-a6df-53ee3b5480cb");
         repository.findById(id).ifPresent(obj -> repository.delete(obj));
     }
+
 }

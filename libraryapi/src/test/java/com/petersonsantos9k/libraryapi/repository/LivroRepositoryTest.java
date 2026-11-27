@@ -1,14 +1,11 @@
 package com.petersonsantos9k.libraryapi.repository;
 
-import com.petersonsantos9k.libraryapi.config.DatabaseConfiguration;
 import com.petersonsantos9k.libraryapi.model.Autor;
 import com.petersonsantos9k.libraryapi.model.GeneroLivro;
 import com.petersonsantos9k.libraryapi.model.Livro;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -32,11 +29,16 @@ class LivroRepositoryTest {
           livro.setTitulo("UFO");
           livro.setDataPublicacao(LocalDate.of(1980, 1, 2));
 
-          Autor autor = autorRepository
-                  .findById(UUID.fromString("c20383b0-c151-4952-a28f-e899f24db4ca"))
-                  .orElse(null);
-          livro.setAutor(autor);
-          livroRepository.save(livro);
+          UUID authorId = UUID.fromString("c917ac70-aaf4-4351-97c1-2bf0fa334660");
+
+          var findAuthor = autorRepository.findById(authorId)
+                  .orElseThrow(() -> new RuntimeException("Author not found"));
+
+          livro.setAutor(findAuthor);
+
+          if(livro.getAutor() != null){
+              livroRepository.save(livro);
+          }
     }
 
     @Test
@@ -57,6 +59,34 @@ class LivroRepositoryTest {
 
         livro.setAutor(autor);
         livroRepository.save(livro);
+    }
+
+    @Test
+    void updateAuthorBookTest(){
+
+        UUID id = UUID.fromString("59457888-e8a9-478c-ba09-4677e6acd4c4");
+        Livro bookUpdate = livroRepository.findById(id)
+                .orElse(null);
+
+        UUID idAutor = UUID.fromString("7e6747f4-757e-4dd9-9a4c-c58f5d87024b");
+        Autor joao = autorRepository.findById(idAutor).orElse(null);
+
+        bookUpdate.setAutor(joao);
+        IO.println("Book updated: " + bookUpdate);
+        IO.println("Author updated: " + joao);
+        livroRepository.save(bookUpdate);
+    }
+
+    @Test
+    void delete(){
+        UUID id = UUID.fromString("59457888-e8a9-478c-ba09-4677e6acd4c4");
+        livroRepository.deleteById(id);
+    }
+
+    @Test
+    void deleteCascade(){
+        UUID id = UUID.fromString("59457888-e8a9-478c-ba09-4677e6acd4c4");
+        livroRepository.deleteById(id);
     }
 
 
