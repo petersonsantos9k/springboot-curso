@@ -6,6 +6,7 @@ import com.petersonsantos9k.libraryapi.model.Livro;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -89,6 +90,17 @@ class LivroRepositoryTest {
         livroRepository.deleteById(id);
     }
 
+    @Test
+    @Transactional
+    void findByIdTest(){
+        UUID id = UUID.fromString("59457888-e8a9-478c-ba09-4677e6acd4c4");
+        Livro livro = livroRepository.findById(id).orElse(null);
+        IO.println("Livro:");
+        IO.println(livro.getTitulo());
+
+        IO.println("Autor:");
+        IO.println(livro.getAutor().getNome());
+    }
 
 
 }

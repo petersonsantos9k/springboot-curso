@@ -35,8 +35,11 @@ public class Livro {
     private BigDecimal preco;
 
     // alterar o cascade caso seja necessário, pois pode gerar problemas de integridade referencial
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "id_autor", nullable = false)
+    @ManyToOne(
+            // cascade = CascadeType.ALL
+            fetch = FetchType.LAZY
+    )
+    @JoinColumn(name = "id_autor")
     private Autor autor;
 
 }
