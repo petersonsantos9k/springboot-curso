@@ -13,6 +13,7 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = "livros")
 public class Autor {
     @Id
     @Column(name = "id")
@@ -29,9 +30,12 @@ public class Autor {
     private String nacionalidade;
 
     @OneToMany(
-            mappedBy = "autor"
-            // , cascade = CascadeType.ALL
+            mappedBy = "autor",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY
+
     )
+
     private List<Livro> livros = new ArrayList<>();
 
 }
