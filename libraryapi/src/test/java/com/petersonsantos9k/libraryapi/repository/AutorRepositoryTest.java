@@ -1,11 +1,14 @@
 package com.petersonsantos9k.libraryapi.repository;
 
 import com.petersonsantos9k.libraryapi.model.Autor;
+import com.petersonsantos9k.libraryapi.model.GeneroLivro;
+import com.petersonsantos9k.libraryapi.model.Livro;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.lang.classfile.Opcode;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +22,9 @@ class AutorRepositoryTest {
 
     @Autowired
     AutorRepository repository;
+
+    @Autowired
+    LivroRepository livroRepository;
 
     @Test
     void saveTest() {
@@ -69,5 +75,35 @@ class AutorRepositoryTest {
         repository.findById(id).ifPresent(obj -> repository.delete(obj));
     }
 
+    @Test
+    void saveAuthorAndBookTest(){
+        Autor autor = new Autor();
+        autor.setNome("Antonio");
+        autor.setNacionalidade("Americana");
+        autor.setDataNascimento(LocalDate.of(1970, 8 ,5));
+
+        Livro livro = new Livro();
+        livro.setIsbn("20887-54874");
+        livro.setPreco(BigDecimal.valueOf(204));
+        livro.setGenero(GeneroLivro.MISTERIO);
+        livro.setTitulo("O roubo da casa assombrada");
+        livro.setDataPublicacao(LocalDate.of(1999, 1, 2));
+        livro.setAutor(autor);
+
+        Livro livro2 = new Livro();
+        livro2.setIsbn("99999-54874");
+        livro2.setPreco(BigDecimal.valueOf(650));
+        livro2.setGenero(GeneroLivro.MISTERIO);
+        livro2.setTitulo("O roubo da casa assombrada 2");
+        livro2.setDataPublicacao(LocalDate.of(2000, 1, 2));
+        livro2.setAutor(autor);
+
+        autor.getLivros().add(livro);
+        autor.getLivros().add(livro2);
+
+        repository.save(autor);
+        // com cascade all no author não seria necessário chamar o repository do livro.
+        livroRepository.saveAll(autor.getLivros());
+    }
 
 }
