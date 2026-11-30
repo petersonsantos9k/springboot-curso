@@ -130,8 +130,32 @@ class LivroRepositoryTest {
         String isbnPesquisa = "20887-54874";
         String tituloPesquisa = "O roubo da casa assombrada";
 
-        List<Livro> lista = livroRepository.findByTituloOrIsbn(tituloPesquisa, isbnPesquisa);
+        List<Livro> lista = livroRepository.findByTituloOrIsbnOrderByTitulo(tituloPesquisa, isbnPesquisa);
         lista.forEach(IO::println);
+    }
+
+    @Test
+    void listarLivrosComQueryJPQLTest(){
+        var result = livroRepository.listarTodosOrdenadoPorTituloAndPreco();
+        result.forEach(IO::println);
+    }
+
+    @Test
+    void listarAutoresDosLivros(){
+        var result = livroRepository.listarAutoresDosLivros();
+        result.forEach(IO::println);
+    }
+
+    @Test
+    void listarTitulosNaoRepetidosDosLivros() {
+        var result = livroRepository.listarNomesDiferentesLivros();
+        result.forEach(IO::println);
+    }
+
+    @Test
+    void listarGenerosDeLivrosAutoresBrasileiros() {
+        var result = livroRepository.listarGenerosAutoresBrasileiros();
+        result.forEach(IO::println);
     }
 
 }
