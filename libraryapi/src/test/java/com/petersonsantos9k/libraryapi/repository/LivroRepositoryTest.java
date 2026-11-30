@@ -27,8 +27,8 @@ class LivroRepositoryTest {
           Livro livro = new Livro();
           livro.setIsbn("90887-54874");
           livro.setPreco(BigDecimal.valueOf(100));
-          livro.setGenero(GeneroLivro.FICCAO);
-          livro.setTitulo("UFO");
+          livro.setGenero(GeneroLivro.CIENCIA);
+          livro.setTitulo("Ciencias");
           livro.setDataPublicacao(LocalDate.of(1980, 1, 2));
 
           UUID authorId = UUID.fromString("c917ac70-aaf4-4351-97c1-2bf0fa334660");
@@ -170,4 +170,13 @@ class LivroRepositoryTest {
         result.forEach(IO::println);
     }
 
+    @Test
+    void deletePorGeneroTest(){
+        livroRepository.deleteByGenero(GeneroLivro.CIENCIA);
+    }
+
+    @Test
+    void updateDataPublicacaoTest(){
+        livroRepository.updateDataPublicacao(LocalDate.of(2000, 1, 1));
+    }
 }
