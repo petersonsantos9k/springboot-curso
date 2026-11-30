@@ -141,20 +141,32 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void listarAutoresDosLivros(){
+    void listarAutoresDosLivrosTest(){
         var result = livroRepository.listarAutoresDosLivros();
         result.forEach(IO::println);
     }
 
     @Test
-    void listarTitulosNaoRepetidosDosLivros() {
+    void listarTitulosNaoRepetidosDosLivrosTest() {
         var result = livroRepository.listarNomesDiferentesLivros();
         result.forEach(IO::println);
     }
 
     @Test
-    void listarGenerosDeLivrosAutoresBrasileiros() {
+    void listarGenerosDeLivrosAutoresBrasileirosTest() {
         var result = livroRepository.listarGenerosAutoresBrasileiros();
+        result.forEach(IO::println);
+    }
+
+    @Test
+    void listarPorGeneroQueryParamTest() {
+        var result = livroRepository.findByGenero(GeneroLivro.MISTERIO, "preco");
+        result.forEach(IO::println);
+    }
+
+    @Test
+    void listarPorGeneroPositionalParamTest() {
+        var result = livroRepository.findByGeneroPositionalParameters(GeneroLivro.MISTERIO, "preco");
         result.forEach(IO::println);
     }
 
