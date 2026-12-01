@@ -16,4 +16,9 @@ public class TransacoesTest {
         transacaoService.executar();
     }
 
+    @Test
+    void transacaoEstadoManaged(){
+        transacaoService.atualizacaoSemAtualizar();
+    }
+
 }

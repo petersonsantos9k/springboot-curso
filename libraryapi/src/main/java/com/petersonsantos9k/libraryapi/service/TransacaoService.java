@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Service
 public class TransacaoService {
@@ -21,6 +22,20 @@ public class TransacaoService {
     @Autowired
     private LivroRepository livroRepository;
 
+
+    @Transactional
+    public void salvarLivroComFoto(){
+
+    }
+
+    @Transactional
+    public void atualizacaoSemAtualizar(){
+
+        var livro = livroRepository.findById(UUID.fromString("3e785138-51d3-44f7-a80f-874c00c91d76"))
+                .orElse(null);
+
+        livro.setDataPublicacao(LocalDate.of(2024, 6, 1));
+    }
 
     @Transactional
     public void executar(){
@@ -44,4 +59,7 @@ public class TransacaoService {
             throw  new RuntimeException("Rollback!");
         }
     }
+
+
+
 }
